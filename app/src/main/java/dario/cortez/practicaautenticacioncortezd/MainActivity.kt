@@ -12,6 +12,8 @@ import androidx.navigation.compose.rememberNavController
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.firestore
 import dario.cortez.practicaautenticacioncortezd.ui.theme.PracticaAutenticacionCortezDTheme
 
 

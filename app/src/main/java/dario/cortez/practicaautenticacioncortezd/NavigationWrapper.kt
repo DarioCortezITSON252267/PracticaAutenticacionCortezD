@@ -8,6 +8,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import dario.cortez.practicaautenticacioncortezd.presentation.home.HomeScreen
 
 @Composable
 fun NavigationWrapper(navHostController: NavHostController, auth: FirebaseAuth){
@@ -18,11 +20,13 @@ fun NavigationWrapper(navHostController: NavHostController, auth: FirebaseAuth){
             )
         }
         composable("logIn"){
-            LoginScreen(auth)
+            LoginScreen(auth){ navHostController.navigate("home")}
         }
         composable("singUp"){
             SignUpScreen(auth)
         }
-
+        composable("Home"){
+            HomeScreen()
+        }
     }
 }

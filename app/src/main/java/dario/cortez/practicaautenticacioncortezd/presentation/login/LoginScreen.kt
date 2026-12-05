@@ -34,7 +34,7 @@ import dario.cortez.practicaautenticacioncortezd.ui.theme.UnselectedField
 import dario.cortez.practicaautenticacioncortezd.ui.theme.White
 
 @Composable
-fun LoginScreen(auth: FirebaseAuth) {
+fun LoginScreen(auth: FirebaseAuth, navigateToHome: ()-> Unit ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
 
@@ -61,6 +61,7 @@ fun LoginScreen(auth: FirebaseAuth) {
         Spacer(Modifier.height(48.dp))
         Button(onClick = { auth.signInWithEmailAndPassword(email, password).addOnCompleteListener { task ->
             if (task.isSuccessful){
+                navigateToHome()
                 Log.i("ESTADO", "LOGIN OK")
             }else{
                 Log.i("ESTADO", "LOGIN ERROR")
